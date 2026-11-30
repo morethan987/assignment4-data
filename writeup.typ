@@ -233,15 +233,44 @@
 == Gopher quality filters
 
 + Implement (at least) the subset of the Gopher quality filters as described above. For tokenizing text into words, you might find the NLTK package useful (specifically `nltk.word_tokenize`), though you're not required to use it.
-  
+
   *Deliverable*: A function that takes a string as its only argument and returns a boolean indicating whether the text passes the Gopher quality filters. Implement the adapter `[run_gopher_quality_filter]` . Then, make sure your filters pass the tests in `uv run pytest -k test_gopher`.
 
   #response[Success. See `gopher_filter` function in `./cs336_data/quality_filters.py` file.]
 
 + Run your rule-based quality filter on text extracted from the WARC files (via your previously-implemented text extraction function). Look through 20 random examples and compare the filter predictions to your own judgment. Comment on any cases where the quality filters differ from your judgments.
-  
+
   *Deliverable*: A 2-5 sentence response.
 
   #response[
     Out of the 20 random WARC examples, 16 passed the Gopher quality filter and 4 failed, revealing that the rules are overly permissive on boilerplate and spam while misclassifying non-space-delimited languages. Many pages that passed—such as login portals, product catalogs with raw HTML and currency lists, repeated UI navigation, cookie consent banners, and apparent betting SEO spam which were low-quality by my judgment, yet passed because their tokens satisfied the word count, mean word length, and alphabetic ratio thresholds. Conversely, two Chinese pages failed solely due to mean word length (>10 characters) because nltk.word_tokenize cannot segment unspaced Chinese text, whereas the other two failures were mostly numbered listings and navigation menus that matched my low-quality judgment. Overall, Gopher's surface heuristics alone cannot distinguish coherent prose from menus, boilerplate, or spam, and need to be paired with language filtering (or language-specific tokenization) and learned quality classifiers.
   ]
+
+== Quality classifier
+
++ Train a quality classifier that, given text, returns a numeric quality score.
+
+  *Deliverable*: A quality classifier for use in the next subproblem.
+
+  #response[
+    Success. Refer to `cs336_data/quality_classifier.py` file. The final output log is shown below. Generarlly, the classifier performs well.
+
+    ```txt
+      [data] train/eval/test.txt exit, skip building txt data.
+      Read 11M words
+      Number of words:  701038
+      Number of labels: 2
+      Progress: 100.0% words/sec/thread: 1694125 lr:  0.000000 avg.loss:  0.057392 ETA:   0h 0m 0s
+      [eval] samples=969, P@1=0.9618, R@1=0.9618
+      [train] model is saved to local-shared-data/classifiers/quality_classifier.bin
+      [test] samples=969, P@1=0.9608, R@1=0.9608
+      [test] label=wiki: 471/495 (95.15%)
+      [test] label=cc: 460/474 (97.05%)
+    ```
+  ]
+
++ Write a function that labels a page as high or low-quality, and provides a confidence score in the label.
+
+  *Deliverable*: A function taking a string as its only argument, and returning a pair with a label (high-quality or not) and a confidence score. Implement the adapter `[run_classify_quality]`. As a sanity check, make sure it correctly classifies the two examples we provide by running `uv run pytest -k test_classify_quality`.
+
+  #response[Success.]

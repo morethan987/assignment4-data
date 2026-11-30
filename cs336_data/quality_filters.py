@@ -1,4 +1,9 @@
+import random
+
 import nltk
+from fastwarc.warc import ArchiveIterator, WarcRecordType
+
+from cs336_data.utils import extract_text_from_html_bytes
 
 
 def _download():
@@ -44,11 +49,6 @@ def inspect_gopher_on_warc(
     num_samples: int = 20,
     seed: int = 42,
 ) -> None:
-    import random
-
-    from fastwarc.warc import ArchiveIterator, WarcRecordType
-
-    from cs336_data.utils import extract_text_from_html_bytes
 
     random.seed(seed)
     pool_size = max(num_samples * 5, 100)

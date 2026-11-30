@@ -54,7 +54,7 @@ def _get_fasttext_model(model_path: str):
     return FastText.load_model(model_path)
 
 
-def detect_lang(model_path: str, text: str) -> tuple[str, float]:
+def detect_lang(text: str, model_path: str = "local-shared-data/classifiers/lid.176.bin") -> tuple[str, float]:
     if not text or not text.strip():
         return "unknown", 0.0
     model = _get_fasttext_model(model_path)
@@ -111,7 +111,7 @@ def test_lang_detection():
         text = extract_text_from_html_bytes(html_bytes)
         if not text or not text.strip():
             continue
-        lang, score = detect_lang(model_path, text)
+        lang, score = detect_lang(text, model_path)
         snippet = " ".join(text[:400].split())  # first 400 characters only
         results.append((rec_id, uri, lang, score, snippet))
 

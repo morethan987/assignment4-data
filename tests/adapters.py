@@ -5,6 +5,7 @@ from typing import Any
 
 from cs336_data.harmful_content import classify_nsfw, classify_toxic_speech
 from cs336_data.mask_pii import mask_emails, mask_ips, mask_phone_numbers
+from cs336_data.quality_classifier import classify_quality
 from cs336_data.quality_filters import gopher_filter
 from cs336_data.utils import detect_lang, extract_text_from_html_bytes
 
@@ -15,7 +16,7 @@ def run_extract_text_from_html_bytes(html_bytes: bytes) -> str | None:
 
 def run_identify_language(text: str) -> tuple[Any, float]:
     model_path = "local-shared-data/classifiers/lid.176.bin"
-    return detect_lang(model_path, text)
+    return detect_lang(text, model_path)
 
 
 def run_mask_emails(text: str) -> tuple[str, int]:
@@ -39,7 +40,7 @@ def run_classify_toxic_speech(text: str) -> tuple[Any, float]:
 
 
 def run_classify_quality(text: str) -> tuple[Any, float]:
-    raise NotImplementedError
+    return classify_quality(text)
 
 
 def run_gopher_quality_filter(text: str) -> bool:
