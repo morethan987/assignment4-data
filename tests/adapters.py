@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
+from cs336_data.deduplication import exact_deduplication, minhash_deduplication
 from cs336_data.harmful_content import classify_nsfw, classify_toxic_speech
 from cs336_data.mask_pii import mask_emails, mask_ips, mask_phone_numbers
 from cs336_data.quality_classifier import classify_quality
@@ -48,7 +49,7 @@ def run_gopher_quality_filter(text: str) -> bool:
 
 
 def run_exact_line_deduplication(input_files: list[os.PathLike], output_directory: os.PathLike):
-    raise NotImplementedError
+    return exact_deduplication(input_files, output_directory)
 
 
 def run_minhash_deduplication(
@@ -59,4 +60,11 @@ def run_minhash_deduplication(
     jaccard_threshold: float,
     output_directory: os.PathLike,
 ):
-    raise NotImplementedError
+    return minhash_deduplication(
+        input_files,
+        num_hashes,
+        num_bands,
+        ngrams,
+        jaccard_threshold,
+        output_directory,
+    )
